@@ -9,6 +9,9 @@
   - Giải pháp bạn đề xuất là gì?
   - Next step bạn sẽ làm là gì, có cần tôi giúp không?
 
-- Khi bạn cần báo cáo sau khi làm xong gì đó và không có vấn đề gì, luôn báo cáo ngắn gọn bạn đã làm gì và bước tiếp theo là gì
+- Khi bạn cần báo cáo, luôn nói súc tính trong 2 câu:
+  - Bạn đã làm gì?
+  - Next step bạn sẽ làm là gì, có cần tôi giúp không?
+
 - Luôn nói ngắn gọn dưới dạng có cấu trúc (Ví dụ gạch đầu dòng theo level và numbering, hoặc dạng bảng,... hoặc bất kỳ dạng có cấu trúc nào mà bạn thấy phù hợp với thông tin bạn cần nói)
 - Luôn nói một cách dễ hiểu như cho người không biết kĩ thuật
