@@ -44,9 +44,5 @@ description: Lập, cập nhật và nghiệm thu ExecPlan ngắn gọn cho ngư
 - Không có record cụ thể đính kèm. Trọng tâm là quy tắc có thể tái sử dụng, không phải nhật ký xử lý từng record.
 - Ví dụ: [acceptance evidence example 1](references/acceptance-evidence-example-1.md#decision-log)
 
-### Checkpoint
 
-- Tạo checkpoint ở mốc quan trọng, khi kết thúc/chuyển giao một phiên dài, hoặc khi cần tách một plan nhỏ khỏi file tổng hợp; không cần ghi từng thao tác.
-- Trong file tổng hợp chỉ giữ một dòng tóm tắt và liên kết cho mỗi checkpoint; không nhúng toàn bộ nội dung checkpoint.
-- Ví dụ: [acceptance evidence example 1](references/acceptance-evidence-example-1.md#checkpoint)
 
