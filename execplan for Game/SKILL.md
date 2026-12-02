@@ -8,6 +8,11 @@ description: Lập, cập nhật và nghiệm thu ExecPlan ngắn gọn cho ngư
 - Tổ chức theo cấu trúc fractal và theo mốc có thể kiểm chứng thay vì câu trúc step by step plan
 - Viết xúc tích, nội dung chi tiết dài cho hết vào link để khoảng trống file gốc cho người đọc thay vì nhồi nhét chữ vào file gốc cho riêng AI đọc
 
+## Mục đích
+
+- Hiện tại: mô tả ngắn gọn vấn đề hoặc hành vi đang có.
+- Mong muốn: mô tả kết quả hoặc hành vi cần đạt, không phải danh sách việc triển khai.
+
 ## Structure
 
 - Cấu trúc lặp ở mọi cấp: cha cố nhiều mốc con, drill down vào trong con sẽ thấy nhiều mốc cháu nhỏ hơn, drill down vào mốc cháu sẽ thấy nhiều mốc chắt nhỏ hơn
