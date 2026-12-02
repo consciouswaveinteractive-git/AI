@@ -31,8 +31,8 @@ single local session.
 ## Router
 
 ```powershell
-$env:PILOT_SECRETS_FILE = (Resolve-Path .\multivibe-pilot\local\pilot-secrets.json)
-python .\multivibe-pilot\router\pilot_parallel.py
+$env:PILOT_SECRETS_FILE = (Resolve-Path .\plugins\multivibe-pilot\local\pilot-secrets.json)
+python .\plugins\multivibe-pilot\router\pilot_parallel.py
 ```
 
 - `pilot_router.py` — policy: threshold, weekly-quota ranking, preferred
@@ -55,8 +55,8 @@ package that OpenCode loads from an absolute path in `opencode.jsonc`.
 Access tokens, refresh tokens, the account store, request logs and runtime
 state stay outside Git:
 
-- `multivibe-pilot/local/*` (except `README.md`)
-- `multivibe-pilot/router/__pycache__/`
+- `plugins/multivibe-pilot/local/*` (except `README.md`)
+- `plugins/multivibe-pilot/router/__pycache__/`
 - `*.log`
 
 The scripts read credentials from `PILOT_SECRETS_FILE` (default: the existing

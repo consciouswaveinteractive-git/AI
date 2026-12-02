@@ -45,9 +45,9 @@ These scripts are the local control layer for the OpenCode `pilot_gpt6` /
 ## Usage
 
 ```powershell
-$env:PILOT_SECRETS_FILE = (Resolve-Path .\multivibe-pilot\local\pilot-secrets.json)
-python .\multivibe-pilot\router\pilot_service.py status
-python .\multivibe-pilot\router\pilot_parallel.py
+$env:PILOT_SECRETS_FILE = (Resolve-Path .\plugins\multivibe-pilot\local\pilot-secrets.json)
+python .\plugins\multivibe-pilot\router\pilot_service.py status
+python .\plugins\multivibe-pilot\router\pilot_parallel.py
 ```
 
 Never commit the secrets file, account stores, logs or runtime state.

@@ -17,7 +17,7 @@ chính thức của OpenAI. Giao diện thay đổi có thể làm extension ng�
 
 1. Chạy `setup.cmd` để tạo `.venv` và cài dependencies.
 2. Chrome → `chrome://extensions` → Developer mode → Load unpacked → chọn
-   thư mục `Dictation/extension`.
+   thư mục `plugins/Dictation/extension`.
 3. Copy **ID extension** ở trang đó. Chạy `register-windows.cmd`, dán ID vào.
    Mỗi máy/đường dẫn có thể có ID khác, không dùng ID của người khác.
 4. Mở ChatGPT và tự đăng nhập trong Chrome bình thường. Không dùng Chrome do

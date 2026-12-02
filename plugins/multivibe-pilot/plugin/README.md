@@ -5,8 +5,8 @@ Each directory is an independent OpenCode 2 plugin package with its own
 
 ```jsonc
 "plugins": [
-  "<repo>/multivibe-pilot/plugin/pilot-gpt6-notifier",
-  "<repo>/multivibe-pilot/plugin/agent-model-defaults"
+  "<repo>/plugins/multivibe-pilot/plugin/pilot-gpt6-notifier",
+  "<repo>/plugins/multivibe-pilot/plugin/agent-model-defaults"
 ]
 ```
 
@@ -34,7 +34,7 @@ Paths are resolved from the environment (`LOCALAPPDATA`, `PILOT_STATE_DIR`,
 ## Development
 
 ```powershell
-cd .\multivibe-pilot\plugin\peer-orchestrator
+cd .\plugins\multivibe-pilot\plugin\peer-orchestrator
 npm install
 npm run typecheck
 ```

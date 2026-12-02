@@ -1,5 +1,5 @@
-multivibe-pilot/local/*
-!multivibe-pilot/local/README.md
+plugins/multivibe-pilot/local/*
+!plugins/multivibe-pilot/local/README.md
 **/node_modules/
 **/target/
 **/.env

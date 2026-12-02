@@ -46,7 +46,7 @@ not committed. They are large, platform-specific build artifacts. Build the
 Rust edge binary from `source/` with:
 
 ```powershell
-cd .\multivibe-pilot\multivibe-review\source
+cd .\plugins\multivibe-pilot\multivibe-review\source
 cargo build --release --bin multivibe-v1-edge
 ```
 
@@ -54,7 +54,7 @@ For the control plane, point the launcher at a locally installed host app:
 
 ```powershell
 $env:MULTIVIBE_HOST_APP = 'C:\path\to\multivibe-host\app'
-python .\multivibe-pilot\multivibe-review\start_pilot_control.py
+python .\plugins\multivibe-pilot\multivibe-review\start_pilot_control.py
 ```
 
 Credentials, account stores, runtime packages, logs, and local state remain
