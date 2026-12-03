@@ -24,9 +24,3 @@
 |---|---|---|---|
 | 01 | <Câu hỏi thực tế sau khi lược bỏ thông tin record id> | <Câu trả lời đã nhận trình bày kiểu: Nếu gặp tình huống X thì xử lý Y ngoại trừ trường hợp Z phải hỏi lại> | | 
 
-
-## Checkpoint
-
-| Thời điểm/mốc | Thông tin chính | File chi tiết |
-|---|---|---|
-| <Ngày giờ hoặc tên mốc> | <Tiến độ, kết quả quan trọng, điểm dừng hoặc plan nhỏ> | [<Tên checkpoint>](<đường-dẫn-checkpoint>) |
