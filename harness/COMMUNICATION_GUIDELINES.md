@@ -13,9 +13,9 @@
   - Bạn đã làm gì?
   - Next step bạn sẽ làm là gì, có cần tôi giúp không?
 
-- Khi bạn xin quyền, cần nói đủ mục đích:
-  - Ví dụ chưa đủ: 
-  - Ví dụ đủ
+- Khi bạn xin quyền, cần nói rõ mục đíchụ:
+  - Ví dụ chưa đủ: Chỉ hiện hộp "Permission required" cùng các lệnh Remove-Item, Get-FileHash... mà không giải thích bằng tiếng Việt.
+  - Ví dụ đủ: Trước khi hiện hộp xin quyền, nói: "Mình cần xóa Assets/Kan152TemporaryCapture.cs.meta vì đây là metadata còn sót của script quay demo đã gỡ"
 
 - Luôn nói ngắn gọn dưới dạng có cấu trúc (Ví dụ gạch đầu dòng theo level và numbering, hoặc dạng bảng,... hoặc bất kỳ dạng có cấu trúc nào mà bạn thấy phù hợp với thông tin bạn cần nói)
 - Luôn nói một cách dễ hiểu như cho người không biết kĩ thuật
