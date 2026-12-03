@@ -13,6 +13,8 @@ export interface Worker {
   directory: string
   /** Prompt delivered to the session. */
   prompt: string
+  /** Verified session agent, if selected. Optional for older stored workers. */
+  agent?: string
   /** Admission time, Unix milliseconds. */
   createdAt: number
 }
@@ -24,6 +26,7 @@ const workerSchema = {
     title: { type: "string" },
     directory: { type: "string" },
     prompt: { type: "string" },
+    agent: { type: "string" },
     createdAt: { type: "number" },
   },
   required: ["sessionID", "title", "directory", "prompt", "createdAt"],

@@ -10,6 +10,7 @@ interface Task {
   title: string
   prompt: string
   directory?: string
+  agent?: string
 }
 
 async function readWorkers(ctx: { storage: { get(key: string): Promise<unknown> } }): Promise<Worker[]> {
@@ -39,7 +40,8 @@ export default Plugin.define({
         description:
           "Create independent top-level OpenCode sessions (peers), each with its own chat and tab, and send each " +
           "one an initial prompt concurrently. Use this when the user asks for parallel workers or an orchestrator. " +
-          "These are root sessions, not subagents: no parentID is set. Returns each worker's session ID.",
+            "These are root sessions, not subagents: no parentID is set. Use tasks[].agent for an exact " +
+            "primary/all agent ID (not a title or role prompt). Returns each worker's session ID and agent.",
         input: {
           type: "object",
           properties: {
@@ -62,6 +64,13 @@ export default Plugin.define({
                     type: "string",
                     description:
                       "Optional working directory. Defaults to the orchestrator session's directory.",
+                  },
+                  agent: {
+                    type: "string",
+                    minLength: 1,
+                    description:
+                      "Optional exact agent ID in the peer's directory (for example 4-developer). " +
+                      "Must support primary sessions. Omit to preserve OpenCode's default agent selection.",
                   },
                 },
                 required: ["title", "prompt"],
@@ -87,6 +96,9 @@ export default Plugin.define({
             if (!task.title?.trim() || !task.prompt?.trim()) {
               return { content: "Every task needs a non-empty title and prompt." }
             }
+            if (task.agent !== undefined && (typeof task.agent !== "string" || !task.agent.trim())) {
+              return { content: "Every explicit agent must be a non-empty exact agent ID." }
+            }
           }
 
           await context.progress({ status: "creating", count: tasks.length })
@@ -101,8 +113,19 @@ export default Plugin.define({
                   : resolve(ctx.location.directory, task.directory)
                 : ctx.location.directory
 
+              if (task.agent !== undefined) {
+                const { data: agent } = await ctx.agent.get({
+                  agentID: task.agent,
+                  location: { directory },
+                })
+                if (agent.id !== task.agent || (agent.mode !== "primary" && agent.mode !== "all")) {
+                  throw new Error(`Agent ${task.agent} is not an exact primary/all agent in ${directory}.`)
+                }
+              }
+
               const session = await ctx.session.create({
                 title: task.title.trim(),
+                ...(task.agent !== undefined ? { agent: task.agent } : {}),
                 ...(task.directory ? { location: { directory } } : {}),
               })
 
@@ -114,7 +137,16 @@ export default Plugin.define({
                 )
               }
 
-              return { index, task, directory, session }
+              const selected = await ctx.session.get({ sessionID: session.id })
+              if (selected.parentID || (task.agent !== undefined && selected.agent !== task.agent)) {
+                throw new Error(
+                  `Session ${session.id} failed verification: requested agent ${task.agent ?? "default"}, ` +
+                    `selected ${selected.agent ?? "unset"}, parentID ${selected.parentID ?? "none"}. ` +
+                    "No prompt was sent; the unprompted session remains available for inspection.",
+                )
+              }
+
+              return { index, task, directory, session: selected }
             }),
           )
 
@@ -151,6 +183,7 @@ export default Plugin.define({
             title: session.title ?? task.title.trim(),
             directory,
             prompt: task.prompt,
+            ...(session.agent ? { agent: session.agent } : {}),
             createdAt: Date.now(),
           }))
 
@@ -167,7 +200,7 @@ export default Plugin.define({
           }
 
           const lines = workers.map(
-            (worker) => `- ${worker.sessionID}  ${worker.title}  (${worker.directory})`,
+            (worker) => `- ${worker.sessionID}  ${worker.title}  (${worker.directory})  agent=${worker.agent ?? "default (unset)"}`,
           )
           const failureLines =
             failures.length > 0 ? `\nFailures:\n${failures.map((line) => `- ${line}`).join("\n")}` : ""

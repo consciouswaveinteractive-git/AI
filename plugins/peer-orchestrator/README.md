@@ -28,7 +28,8 @@ Built and tested against **OpenCode Desktop / CLI 2.2.5** (`@opencode/plugin@2.2
     {
       "title": "Peer A",
       "prompt": "Investigate the parser and report findings.",
-      "directory": "optional/working/directory"
+      "directory": "optional/working/directory",
+      "agent": "4-developer"
     }
   ]
 }
@@ -36,15 +37,36 @@ Built and tested against **OpenCode Desktop / CLI 2.2.5** (`@opencode/plugin@2.2
 
 Behaviour:
 
-1. Calls `ctx.session.create({ title, location? })` for every task. **`parentID` is never passed.**
-2. Checks the returned session and fails the task if a `parentID` is present.
+1. When `agent` is supplied, resolves that **exact agent ID** with
+   `ctx.agent.get({ agentID, location: { directory } })` in the peer's destination directory and
+   requires `mode: "primary"` or `"all"`. Missing IDs and subagent-only agents fail that task.
+2. Calls `ctx.session.create({ title, location?, agent? })` for every valid task.
+   **`parentID` is never passed.** Reads the created session back with `ctx.session.get` and
+   requires a root session and, when requested, an exact `session.agent` match **before sending
+   any prompt**. A mismatch fails explicitly, names the session ID, and leaves the unprompted
+   session for inspection; it never retries with Plan/default or silently changes agents.
 3. Sends every initial prompt with `Promise.all` and `ctx.session.prompt(...)`.
    `session.prompt` resolves when the prompt is admitted to the session inbox, so the call does not
    wait for worker turns to finish.
 4. Persists the worker inventory in plugin storage and emits the RPC event `spawned`.
-5. Returns every root session ID in the tool result.
+5. Returns every admitted root session ID and its verified agent in the tool result, worker
+   metadata, storage, and RPC inventory/event. The agent field is optional for older stored workers.
 
 Limit: 8 tasks per call.
+
+`agent` is optional: omitting it preserves OpenCode's default selection (which can be Plan).
+It does **not** inherit the orchestrator's agent. Titles and role instructions in `prompt` do not
+select an agent. IDs are case-sensitive and are not display names or aliases; whitespace is not
+trimmed from IDs. The project file `.opencode/agents/4-developer.md` has runtime ID `4-developer`
+(`mode: all`), even though its frontmatter contains `name: developer`; this was verified through
+the installed 2.2.5 agent-list API.
+
+In V2 2.2.5, `SessionCreateInput.agent` selects the session's real active agent.
+`SessionPromptInput` has no active-agent selector: its `agents` field only attaches mentions and
+does not switch agents. This plugin therefore selects at creation and verifies persisted session
+state, rather than adding a pretend role to the prompt. Verification is a pre-admission snapshot,
+not a lock: a user/plugin can still change a peer's agent later. Mock tests cover fallback detection;
+no live worker/model execution is needed to run the tests.
 
 ### GUI (`src/gui.tsx` → `dist/gui-experimental.cjs`)
 
@@ -57,11 +79,14 @@ Limit: 8 tasks per call.
 ## Build
 
 Node and npm are required only for development or rebuilding the GUI; Bun is not needed.
+The dependency-free mock test harness requires Node **24+** (`node:module.registerHooks` and
+native TypeScript stripping). On Windows with PowerShell script execution disabled, use `npm.cmd`.
 
 ```powershell
 cd plugins/peer-orchestrator
 npm install
 npm run typecheck
+npm test
 npm run build
 ```
 
@@ -85,7 +110,10 @@ Register the plugin directory in the global OpenCode config:
 Use the absolute path of the directory on that machine, with forward slashes on Windows.
 
 OpenCode watches config and plugin files. After a GUI rebuild the Desktop reloads the GUI bundle.
-If the window does not pick it up, use **Settings > Extensions > Plugins > Reload**.
+If the window does not pick it up, use **Settings > Extensions > Plugins > Reload** or `/reload`.
+After updating the server source, check that the `spawn_peers` tool schema exposes `tasks[].agent`;
+use `/reload` if it is still missing. No background service restart or unrelated config edit is needed.
+The server loads `src/index.ts` directly; only the Desktop GUI uses `dist`.
 
 ## Use on another machine
 
@@ -130,6 +158,31 @@ Use spawn_peers with 3 tasks:
 
 Or call it directly when a Code Mode tool surface exposes `spawn_peers`.
 
+To create a real Developer peer in the Unity project:
+
+```json
+{
+  "tasks": [
+    {
+      "title": "Developer peer",
+      "agent": "4-developer",
+      "directory": "D:/Unity/UnityProjects/VR Boxing Rougelike",
+      "prompt": "Your explicitly authorized development task goes here."
+    }
+  ]
+}
+```
+
+Discover IDs for a destination with the read-only API (PowerShell):
+
+```powershell
+$directory = [uri]::EscapeDataString('D:/Unity/UnityProjects/VR Boxing Rougelike')
+$cli = "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencode-cli.exe"
+& $cli api get "/api/agent?location%5Bdirectory%5D=$directory"
+```
+
+Use `location[directory]`, not a bare `directory` query parameter, to read that project's agents.
+
 Reopen missed worker tabs with:
 
 - the command palette: **Open orchestrator workers**, or
@@ -146,6 +199,8 @@ $cli = "$env:LOCALAPPDATA\Programs\ai.opencode.desktop\resources\opencode-cli.ex
 
 A peer session must have **no `parentID` field**, its own `location.directory`, and a normal chat composer
 in Desktop. Subagent children do have `parentID` and are not listed as top-level tabs.
+For an explicit Developer request, verify `agent: "4-developer"`, not `"plan"`. Later assistant
+messages also report their actual `agent`; the plugin does not wait for a worker turn to verify those.
 
 ## Notes
 
