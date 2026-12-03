@@ -13,5 +13,9 @@
   - Bạn đã làm gì?
   - Next step bạn sẽ làm là gì, có cần tôi giúp không?
 
+- Khi bạn xin quyền, cần nói đủ mục đích:
+  - Ví dụ chưa đủ: 
+  - Ví dụ đủ
+
 - Luôn nói ngắn gọn dưới dạng có cấu trúc (Ví dụ gạch đầu dòng theo level và numbering, hoặc dạng bảng,... hoặc bất kỳ dạng có cấu trúc nào mà bạn thấy phù hợp với thông tin bạn cần nói)
 - Luôn nói một cách dễ hiểu như cho người không biết kĩ thuật
